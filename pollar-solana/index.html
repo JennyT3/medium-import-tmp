@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pollar Is Live on Solana: Wallets, Local Payments and KYC in One SDK for LATAM Apps</title>
+<meta name="description" content="A hands-on guide to adding social login, local-currency payments and identity verification to your Solana app, without building the infrastructure from scratch.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pollar Is Live on Solana: Wallets, Local Payments and KYC in One SDK for LATAM Apps">
+<meta property="og:description" content="A hands-on guide to adding social login, local-currency payments and identity verification to your Solana app, without building the infrastructure from scratch.">
+<meta property="og:image" content="https://jennyt3.github.io/medium-import-tmp/pollar-solana/01-problem-latam.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jennyt3.github.io/medium-import-tmp/pollar-solana/">
+<style>body{margin:0;background:#fff;color:#242424;font-family:medium-content-serif-font,Georgia,Cambria,"Times New Roman",Times,serif;font-size:20px;line-height:1.58}
+article{max-width:700px;margin:0 auto;padding:56px 24px 80px}
+h1{font-family:sohne,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:42px;line-height:1.15;margin:0 0 12px;font-weight:700}
+.subtitle{font-family:sohne,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:22px;line-height:1.4;color:#6b6b6b;margin:0 0 36px}
+h2{font-family:sohne,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:30px;line-height:1.25;margin:56px 0 16px;font-weight:700}
+h3{font-family:sohne,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:24px;line-height:1.3;margin:40px 0 12px;font-weight:700}
+p{margin:0 0 28px}
+ul,ol{margin:0 0 28px;padding-left:30px}
+li{margin:0 0 8px}
+a{color:inherit;text-decoration:underline}
+blockquote{margin:0 0 28px;padding-left:20px;border-left:3px solid #242424;color:#444}
+pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:4px;padding:18px 20px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0 0 28px}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;font-size:0.8em}
+figure{margin:36px 0;text-align:center}
+figure img{max-width:100%;height:auto}
+figcaption{font-family:sohne,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4;color:#6b6b6b;margin-top:10px;font-style:italic}
+hr{border:0;margin:48px auto;text-align:center}
+hr::after{content:"\00b7 \00b7 \00b7";color:#6b6b6b;letter-spacing:0.6em}</style>
+</head>
+<body>
+<article>
+<h1>Pollar Is Live on Solana: Wallets, Local Payments and KYC in One SDK for LATAM Apps</h1>
+<p class="subtitle">A hands-on guide to adding social login, local-currency payments and identity verification to your Solana app, without building the infrastructure from scratch.</p>
+<p>How many app ideas have stayed in the drawer because charging users in LATAM was a project of its own? 🤔</p>
+<p>One provider per country. One contract per country. An incorporated company and a sales call before you can process your first payment. Meanwhile, your users pay with <strong>a bank QR, Pix or a bank transfer</strong>, methods that global payment SDKs often don't support.</p>
+<p>We built Pollar to remove those walls, and we're excited to share it with Solana builders: <strong>Pollar is live on Solana</strong> 🐻‍❄️</p>
+<p>In this guide, we walk you through the problem we solve, what Solana support gives you, and a step-by-step setup with code. Let's go! 🚀</p>
+<hr />
+<h2>🧩 The Problem: Charging Users in LATAM Is Harder Than It Should Be</h2>
+<figure><img src="https://jennyt3.github.io/medium-import-tmp/pollar-solana/01-problem-latam.png" alt="The three walls builders face when charging users in LATAM."><figcaption>The three walls builders face when charging users in LATAM.</figcaption></figure>
+<p>For a solo builder or a small team, those three walls can stop a good idea before it starts.</p>
+<h2>🐻‍❄️ What Is Pollar?</h2>
+<p><strong>Pollar is the infrastructure that lets any app, fintech or team offer wallets, payments, KYC and fiat ramps through a single SDK.</strong></p>
+<figure><img src="https://jennyt3.github.io/medium-import-tmp/pollar-solana/02-what-pollar-does.png" alt="One integration, three problems solved."><figcaption>One integration, three problems solved.</figcaption></figure>
+<p>Pollar works as an <strong>orchestrator</strong>: you integrate once, and we coordinate three pieces behind the scenes:</p>
+<ol>
+<li>🔐 <strong>Wallets</strong>: your user signs in with Google, GitHub or email and gets a wallet, with no seed phrase and nothing new to learn.</li>
+<li>💱 <strong>Local ramps</strong>: your user pays or cashes out in their own currency, with the method they already use, while Pollar handles conversion and settlement.</li>
+<li>🪪 <strong>KYC</strong>: the identity checks that some ramps require, run in steps with verification providers, so your app never handles documents or biometric data.</li>
+</ol>
+<p>Your team installs <code>@pollar/core</code>, <code>@pollar/react</code> or <code>@pollar/react-native</code>. <strong>The SDK is free</strong>: you buy credits and each payment you process uses a few, with no subscriptions, no percentage of your sales and no minimums.</p>
+<h2>☀️ What Solana Support Gives You</h2>
+<p>Here's what Solana support means in practice:</p>
+<ul>
+<li>✅ <strong>Log in with the wallet users already have</strong>: Phantom, Solflare and Backpack, through <em>Sign In With Solana</em>. And for users without a wallet, social login with a Solana wallet created on the spot.</li>
+<li>✅ <strong>SOL and SPL tokens</strong>: hold, send and receive with a single call.</li>
+<li>✅ <strong>Swaps through Jupiter and Titan</strong> in live apps.</li>
+<li>✅ <strong>Ramps to Solana</strong>: your users pay in local currency and receive the balance in their Solana wallet.</li>
+<li>✅ <strong>Secure wallets in production</strong>: in live apps, users get <em>co-signed</em> wallets (a 2-of-2 vote between the user's device and Pollar) or <em>self-custody</em> wallets.</li>
+</ul>
+<p>When your app enables Solana, <strong>you don't write any Solana-specific code in the client</strong>: the SDK handles the full wallet lifecycle for you. Each user gets a wallet on every chain your app enables, from the same login.</p>
+<p>We're also proud of our recent results with the Solana community in LATAM: 🥇 <strong>1st place at <a href="https://x.com/islanddao/status/2125271234359550164">islandHack Brazil</a></strong> and 🏆 <strong>4th place in the Argentina Track of <a href="https://x.com/SuperteamAR/status/2117330148852740378">Colosseum's Crypto World's Fair</a></strong>.</p>
+<h2>🛠️ Step-by-Step Guide: Add Pollar to Your Solana App</h2>
+<blockquote>
+<p><strong>Requirements:</strong> Node.js 20+, React 18+ and a publishable API key from <a href="https://dashboard.pollar.xyz">dashboard.pollar.xyz</a>.</p>
+</blockquote>
+<h3>Step 1. Create your app and get your API key</h3>
+<p>Go to the <a href="https://dashboard.pollar.xyz">Pollar Dashboard</a>, create an app and copy your <em>publishable key</em>. Every app starts in <strong>Test mode</strong>, so you can build and test right away.</p>
+<figure><img src="https://jennyt3.github.io/medium-import-tmp/pollar-solana/03-dashboard-create-app.png" alt="Creating a new app in the Pollar Dashboard."><figcaption>Creating a new app in the Pollar Dashboard.</figcaption></figure>
+<h3>Step 2. Enable Solana</h3>
+<p>In the dashboard, go to <strong>Wallets → Settings → Enabled chains</strong> and turn on Solana.</p>
+<figure><img src="https://jennyt3.github.io/medium-import-tmp/pollar-solana/04-dashboard-enabled-chains-solana.png" alt="Turning on Solana for your app in the dashboard."><figcaption>Turning on Solana for your app in the dashboard.</figcaption></figure>
+<h3>Step 3. Install the SDK</h3>
+<pre><code class="language-bash">npm install @pollar/react
+</code></pre>
+<p><code>@pollar/core</code> is a peer dependency, so install it alongside <code>@pollar/react</code>. If you're not using React, install just <code>@pollar/core</code>.</p>
+<h3>Step 4. Wrap your app, log in and send a payment</h3>
+<p>Wrap your app once with <code>PollarProvider</code>, then use the <code>usePollar()</code> hook to log the user in and send SOL:</p>
+<pre><code class="language-tsx">'use client';
+
+import { PollarProvider, usePollar } from '@pollar/react';
+
+function Demo() {
+  const {
+    isAuthenticated,
+    wallet,
+    login,
+    sendPayment,
+    openRampModal,
+  } = usePollar();
+
+  if (!isAuthenticated) {
+    return (
+      &lt;button onClick={() =&gt; login({ provider: 'google' })}&gt;
+        Continue with Google
+      &lt;/button&gt;
+    );
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Wallet ready: {wallet?.address}&lt;/p&gt;
+
+      {/* 0.5 SOL (amounts are in lamports) */}
+      &lt;button
+        onClick={() =&gt;
+          sendPayment({
+            chain: 'SOLANA',
+            destination: '7xKX...', // destination address
+            amount: '500000000',
+          })
+        }
+      &gt;
+        Send 0.5 SOL
+      &lt;/button&gt;
+
+      &lt;button onClick={openRampModal}&gt;
+        Deposit / Withdraw
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default function Root() {
+  return (
+    &lt;PollarProvider
+      client={{
+        apiKey:
+          process.env.NEXT_PUBLIC_POLLAR_PUBLISHABLE_KEY!,
+      }}
+    &gt;
+      &lt;Demo /&gt;
+    &lt;/PollarProvider&gt;
+  );
+}
+</code></pre>
+<p>Three useful details from the docs:</p>
+<ul>
+<li><code>sendPayment</code> amounts are <strong>integers in the smallest unit</strong> (lamports for SOL; for an SPL token, the mint's smallest unit). For an SPL token, add the <code>mint</code> parameter.</li>
+<li>By default, the SDK shows the operation to the user and waits for their confirmation before signing (configurable in the dashboard).</li>
+</ul>
+<figure><img src="https://jennyt3.github.io/medium-import-tmp/pollar-solana/05-demo-login-modal.png" alt="The Pollar login modal: email, Google, GitHub and wallet options in one component."><figcaption>The Pollar login modal: email, Google, GitHub and wallet options in one component.</figcaption></figure>
+<figure><img src="https://jennyt3.github.io/medium-import-tmp/pollar-solana/06-docs-solana-send-payment-final.png" alt="Sending SOL on Solana with a single sendPayment() call."><figcaption>Sending SOL on Solana with a single <code>sendPayment()</code> call.</figcaption></figure>
+<h3>Step 5. Charge in local currency with ramps</h3>
+<p><code>openRampModal()</code> opens the ramps widget: it lists the routes for the countries and methods you turned on in the dashboard (<strong>Cash in and out → Countries and methods</strong>), quotes them, creates the order and follows it to the end, including any identity verification step. If you'd rather control the UI, the same flow is available headless with <code>getRampRoutes()</code>, <code>quoteRamp()</code>, <code>createRampOrder()</code> and <code>pollRampOrder()</code>.</p>
+<figure><img src="https://jennyt3.github.io/medium-import-tmp/pollar-solana/07-ramps-widget.png" alt="The ramp widget: pay in Argentine pesos by bank transfer."><figcaption>The ramp widget: pay in Argentine pesos by bank transfer.</figcaption></figure>
+<h3>Step 6. Test the full flow without spending money</h3>
+<p>In Test mode, your Solana app uses Solana <strong>devnet</strong>. Turn on the <strong>Pollar Sandbox</strong> provider in your app's Ramps in the dashboard: it simulates a bank transfer and lets you test an on-ramp and an off-ramp end to end, with no real money and no real KYC. Guide: <a href="https://docs.pollar.xyz/docs/guides/sandbox-anchor">Testnet Sandbox Anchor</a>.</p>
+<h3>Step 7. Go live</h3>
+<p>When you're ready, request to go live from the dashboard and review the <a href="https://docs.pollar.xyz/docs/guides/mainnet-checklist">go-live checklist</a>. To go live, we verify your identity <strong>as a person, not a corporation</strong>: you start with a small limit that grows with your volume. No sales calls.</p>
+<h2>🌎 Where Can Your Users Pay Today?</h2>
+<figure><img src="https://jennyt3.github.io/medium-import-tmp/pollar-solana/08-countries-live.png" alt="Where your users can pay today (source: pollar.xyz, Dec 10, 2026)."><figcaption>Where your users can pay today (source: pollar.xyz, Dec 10, 2026).</figcaption></figure>
+<p>Today, your users can pay with a <strong>bank QR in Bolivia</strong>, <strong>Pix in Brazil</strong> and a <strong>bank transfer in Argentina</strong>. Peru, Chile and Mexico are in integration.</p>
+<h2>🔭 What's Next</h2>
+<p>We're bringing Pollar to more countries and shipping more guides and integrations for Solana developers. Join our <a href="https://t.me/+UNn4rRkjk1Q2YjI5">Telegram community</a> to follow along and show us what you're building.</p>
+<h2>🚀 Try It Today</h2>
+<p>See it working in the <a href="https://demo.pollar.xyz">Pollar demo</a>, follow the <a href="https://docs.pollar.xyz/docs/getting-started/quickstart">quickstart</a>, or <a href="https://calendar.app.google/7v6zt2bYN7baj4c4A">book a call with our team</a> if you want to integrate Pollar.</p>
+<h2>📌 Resources</h2>
+<ul>
+<li>🌐 Website: <a href="https://pollar.xyz">pollar.xyz</a></li>
+<li>🧪 Demo: <a href="https://demo.pollar.xyz">demo.pollar.xyz</a></li>
+<li>📚 Documentation: <a href="https://docs.pollar.xyz">docs.pollar.xyz</a></li>
+<li>🔑 Dashboard (API key): <a href="https://dashboard.pollar.xyz">dashboard.pollar.xyz</a></li>
+<li>💻 GitHub (open-source SDK, Apache-2.0): <a href="https://github.com/pollar-xyz/pollar">github.com/pollar-xyz/pollar</a></li>
+<li>📦 npm: <a href="https://www.npmjs.com/package/@pollar/react"><code>@pollar/react</code></a> · <a href="https://www.npmjs.com/package/@pollar/core"><code>@pollar/core</code></a></li>
+<li>𝕏 X: <a href="https://x.com/pollar_xyz">@pollar_xyz</a></li>
+<li>💬 Telegram: <a href="https://t.me/+UNn4rRkjk1Q2YjI5">Pollar Community</a></li>
+</ul>
+<p>What will you build first? Tell us in the comments 👇</p>
+</article>
+</body>
+</html>
