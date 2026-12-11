@@ -1,0 +1,39 @@
+name: Deploy temporary Medium import pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch images from temporary source and verify checksums
+        run: |
+          set -euo pipefail
+          SRC="https://9fffcc5e0bcf3a85-104-28-214-4.serveousercontent.com"
+          mkdir -p _site
+          cp -r index.html .nojekyll tomorrows-wallet pollar-solana _site/
+          while read -r sum path; do
+            curl -fsSL --retry 3 -A "Mozilla/5.0" -o "_site/$path" "$SRC/$path"
+          done < sums.txt
+          (cd _site && sha256sum -c ../sums.txt)
+          ls -la _site/*
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
